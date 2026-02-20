@@ -1,0 +1,52 @@
+/* VITE DEFAULT CSS REMOVED - Using full app layout */
+
+:root{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  line-height: 1.5;
+  font-weight: 400;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* IMPORTANT: Remove center alignment */
+html, body{
+  height: 100%;
+  width: 100%;
+}
+
+body{
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  /* ✅ DO NOT CENTER APP */
+  display: block;
+  place-items: initial;
+
+  /* your app background is already in styles.css, so keep it transparent */
+  background: transparent;
+}
+
+/* ✅ Make root full width */
+#root{
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Optional: make links clean */
+a{
+  color: inherit;
+  text-decoration: none;
+}
+a:hover{
+  opacity: 0.95;
+}
+
+/* Remove default button styling override (your styles.css handles buttons) */
+button{
+  font-family: inherit;
+}
