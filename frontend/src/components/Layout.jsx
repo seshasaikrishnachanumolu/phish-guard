@@ -26,6 +26,11 @@ export default function Layout() {
             <span className="sbDot" /> Terminal
           </NavLink>
 
+          {/* ← NEW: Brand Comparison page */}
+          <NavLink to="/compare" className={({ isActive }) => (isActive ? "sbLink active" : "sbLink")}>
+            <span className="sbDot" /> Brand Comparison
+          </NavLink>
+
           <NavLink to="/settings" className={({ isActive }) => (isActive ? "sbLink active" : "sbLink")}>
             <span className="sbDot" /> Settings
           </NavLink>

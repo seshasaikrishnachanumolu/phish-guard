@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import Events from "./pages/Events";
 import Terminal from "./pages/Terminal";
 import Settings from "./pages/Settings";
+import Compare from "./pages/Compare";           // ← NEW
 import "./styles.css";
 
 export default function App() {
@@ -11,11 +12,12 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/events" element={<Events />} />
+          <Route path="/"         element={<Dashboard />} />
+          <Route path="/events"   element={<Events />} />
           <Route path="/terminal" element={<Terminal />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/compare"  element={<Compare />} />  {/* ← NEW */}
+          <Route path="*"         element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>
