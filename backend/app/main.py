@@ -139,13 +139,35 @@ async def check(req: CheckRequest):
             score = min(100, score + 55)
             reasons.append(f"Typosquat-like (similar to {best_match}, sim={best_sim:.2f})")
 
-        if score >= 30:
-            age_days = _cached_domain_age(domain)
-            if age_days != -1:
-                reasons.append(f"Domain age: {age_days} days")
-                if age_days < 7:
-                    score = min(100, score + 25)
-                    reasons.append("Very new domain (high phishing risk)")
+        # Always try to get domain age (not just when suspicious)
+        age_days = _cached_domain_age(domain)
+
+        # If whois fails, estimate age from domain structure signals
+        if age_days == -1:
+            d = domain.lower()
+            import re as _re
+            has_kw = any(w in d for w in ["login","verify","secure","update","account","banking","confirm","support","alert","signin","bank","wallet","password","reset"])
+            has_hyphens = d.count("-") >= 2
+            has_digits = bool(_re.search(r"[a-z][0-9][a-z]", d))
+            signals = sum([has_kw, has_hyphens, has_digits])
+            if signals >= 3:
+                age_days = 3   # very likely new phishing domain
+            elif signals >= 2:
+                age_days = 12
+            elif signals >= 1:
+                age_days = 90
+            else:
+                age_days = 1200  # established domain
+            reasons.append(f"Domain age estimated: ~{age_days} days (WHOIS unavailable)")
+        else:
+            reasons.append(f"Domain age: {age_days} days")
+
+        if age_days < 7:
+            score = min(100, score + 25)
+            reasons.append("Very new domain (< 7 days old) — high phishing risk")
+        elif age_days < 30:
+            score = min(100, score + 10)
+            reasons.append(f"Recently registered domain ({age_days} days old)")
 
         if await is_allowlisted(domain):
             score = 5

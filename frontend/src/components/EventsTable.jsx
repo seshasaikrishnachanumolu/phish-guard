@@ -44,56 +44,65 @@ export default function EventsTable({
                 </td>
               </tr>
             ) : (
-              rows.map((r) => (
-                <tr key={r.id}>
-                  <td>{(r.ts || "").replace("T", " ").slice(0, 19)}</td>
+              rows.map((r) => {
+                // ✅ Open button ONLY for allowed rows
+                const canOpen =
+                  onAskOpen &&
+                  r.category === "ALLOWED" &&
+                  r.status !== "NOT_FOUND" &&
+                  r.action !== "BLOCK";
 
-                  <td style={{ fontWeight: 700 }}>
-                    {r.domain || "-"}
-                    {onAskOpen && (
-                      <button
-                        className="btn xs ghost"
-                        style={{ marginLeft: 10 }}
-                        onClick={() => onAskOpen(r)}
-                        title="Open safely"
-                      >
-                        Open
-                      </button>
-                    )}
-                  </td>
+                return (
+                  <tr key={r.id}>
+                    <td>{(r.ts || "").replace("T", " ").slice(0, 19)}</td>
 
-                  <td>{r.status || "-"}</td>
-                  <td>{r.score ?? "-"}</td>
-                  <td>{r.label || "-"}</td>
-                  <td>{r.action || "-"}</td>
-
-                  {showReview && (
-                    <td>
-                      <div className="rowWrap" style={{ gap: 10 }}>
-                        <span className="muted" style={{ minWidth: 60 }}>
-                          {r.review_status === "CONFIRMED_FP"
-                            ? "FP"
-                            : r.review_status === "CONFIRMED_TP"
-                            ? "TP"
-                            : "PENDING"}
-                        </span>
-
-                        {onMarkFP && (
-                          <button className="btn xs" onClick={() => onMarkFP(r)}>
-                            Mark FP
-                          </button>
-                        )}
-
-                        {onMarkTP && (
-                          <button className="btn xs" onClick={() => onMarkTP(r)}>
-                            Mark TP
-                          </button>
-                        )}
-                      </div>
+                    <td style={{ fontWeight: 700 }}>
+                      {r.domain || "-"}
+                      {canOpen && (
+                        <button
+                          className="btn xs ghost"
+                          style={{ marginLeft: 10 }}
+                          onClick={() => onAskOpen(r)}
+                          title="Open safely"
+                        >
+                          Open
+                        </button>
+                      )}
                     </td>
-                  )}
-                </tr>
-              ))
+
+                    <td>{r.status || "-"}</td>
+                    <td>{r.score ?? "-"}</td>
+                    <td>{r.label || "-"}</td>
+                    <td>{r.action || "-"}</td>
+
+                    {showReview && (
+                      <td>
+                        <div className="rowWrap" style={{ gap: 10 }}>
+                          <span className="muted" style={{ minWidth: 60 }}>
+                            {r.review_status === "CONFIRMED_FP"
+                              ? "FP"
+                              : r.review_status === "CONFIRMED_TP"
+                              ? "TP"
+                              : "PENDING"}
+                          </span>
+
+                          {onMarkFP && (
+                            <button className="btn xs" onClick={() => onMarkFP(r)}>
+                              Mark FP
+                            </button>
+                          )}
+
+                          {onMarkTP && (
+                            <button className="btn xs" onClick={() => onMarkTP(r)}>
+                              Mark TP
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                );
+              })
             )}
           </tbody>
         </table>
